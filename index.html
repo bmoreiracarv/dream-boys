@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="Des costumes de chat doux, rigolos et faciles à porter. Trouve ton look miaou préféré chez Chat Alors !">
+  <title>Chat Alors ! — Costumes de chat pour les jeunes</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #242323;
+      --paper: #f7f5ef;
+      --purple: #7654e8;
+      --lime: #d7f36a;
+      --muted: #77736d;
+      --line: #e8e4da;
+      --radius: 22px;
+      font-family: "Trebuchet MS", "Avenir Next", Avenir, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    button, a { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+
+    .announcement {
+      padding: 10px 20px;
+      text-align: center;
+      background: var(--ink);
+      color: white;
+      font-size: .78rem;
+      letter-spacing: .06em;
+    }
+    .announcement strong { color: var(--lime); }
+    .site-header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 17px max(5vw, 22px);
+      background: rgb(247 245 239 / 94%);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 1.3rem; font-weight: 900; letter-spacing: -.06em; }
+    .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 12px; background: var(--lime); font-size: 1.25rem; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 42px); color: #56524c; font-size: .88rem; font-weight: 700; }
+    .nav-links a:hover { color: var(--purple); }
+    .cart-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 15px;
+      background: white;
+      font-size: .85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cart-count { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 50%; background: var(--purple); color: white; font-size: .72rem; }
+
+    main { overflow: hidden; }
+    .hero {
+      display: grid;
+      min-height: 570px;
+      grid-template-columns: 1.02fr .98fr;
+      align-items: center;
+      gap: 28px;
+      padding: 62px max(8vw, 24px) 72px;
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; color: var(--purple); font-size: .75rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; }
+    h1 { max-width: 580px; margin: 0; font-size: clamp(3.2rem, 7.5vw, 6.6rem); line-height: .91; letter-spacing: -.085em; }
+    h1 span { color: var(--purple); }
+    .hero-copy { max-width: 440px; margin: 23px 0 28px; color: var(--muted); font-size: 1.06rem; line-height: 1.7; }
+    .button-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 52px;
+      padding: 0 23px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--ink);
+      color: white;
+      font-size: .88rem;
+      font-weight: 800;
+      transition: transform .2s, background .2s;
+      cursor: pointer;
+    }
+    .button-primary:hover { transform: translateY(-2px); background: var(--purple); }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 21px; color: var(--muted); font-size: .78rem; }
+    .hero-note span { color: #e9a23b; letter-spacing: .12em; }
+    .hero-art {
+      position: relative;
+      display: grid;
+      min-height: 430px;
+      place-items: center;
+      border-radius: 48% 48% 36% 36%;
+      background: #e7defc;
+      isolation: isolate;
+    }
+    .hero-art::before, .hero-art::after { position: absolute; z-index: -1; content: ""; border-radius: 50%; }
+    .hero-art::before { width: 74%; aspect-ratio: 1; background: #d3c4fa; }
+    .hero-art::after { right: 7%; bottom: 10%; width: 84px; aspect-ratio: 1; background: var(--lime); }
+    .cat-illustration { position: relative; font-size: clamp(10rem, 24vw, 19rem); line-height: 1; filter: drop-shadow(0 20px 10px rgb(61 43 112 / 12%)); transform: rotate(-6deg); }
+    .floating-tag { position: absolute; display: grid; width: 94px; height: 94px; place-items: center; border: 1px solid rgb(36 35 35 / 7%); border-radius: 50%; background: white; text-align: center; font-size: .73rem; font-weight: 900; line-height: 1.25; transform: rotate(9deg); }
+    .floating-tag.top { top: 8%; right: 5%; }
+    .floating-tag.bottom { bottom: 8%; left: 3%; background: var(--lime); transform: rotate(-10deg); }
+    .sparkle { position: absolute; color: var(--purple); font-size: 2rem; }
+    .sparkle.one { top: 22%; left: 14%; }
+    .sparkle.two { right: 18%; bottom: 25%; font-size: 1.4rem; }
+
+    .benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border-block: 1px solid var(--line); background: var(--line); }
+    .benefit { display: flex; align-items: center; justify-content: center; gap: 11px; padding: 20px 12px; background: var(--paper); font-size: .84rem; font-weight: 800; }
+    .benefit span:first-child { font-size: 1.3rem; }
+    .section { padding: 86px max(8vw, 24px); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+    .section-heading h2 { margin: 0; font-size: clamp(2.2rem, 4vw, 3.8rem); line-height: 1; letter-spacing: -.07em; }
+    .section-heading p { max-width: 310px; margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 25px; }
+    .filter {
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: #6b675f;
+      font-size: .78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .filter[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: white; }
+    .products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 19px; }
+    .product-card { min-width: 0; }
+    .product-image { position: relative; display: grid; aspect-ratio: 1 / .94; place-items: center; overflow: hidden; border-radius: var(--radius); }
+    .product-image .emoji { font-size: clamp(6rem, 13vw, 10rem); transition: transform .3s; filter: drop-shadow(0 12px 8px rgb(30 20 20 / 10%)); }
+    .product-card:hover .emoji { transform: scale(1.08) rotate(-4deg); }
+    .product-card:nth-child(3n+1) .product-image { background: #f3e5d7; }
+    .product-card:nth-child(3n+2) .product-image { background: #e2e8d2; }
+    .product-card:nth-child(3n) .product-image { background: #e4def7; }
+    .badge { position: absolute; top: 14px; left: 14px; padding: 7px 11px; border-radius: 999px; background: white; font-size: .68rem; font-weight: 900; }
+    .product-info { display: flex; align-items: start; justify-content: space-between; gap: 12px; padding: 14px 2px 0; }
+    .product-info h3 { margin: 0 0 6px; font-size: 1rem; letter-spacing: -.03em; }
+    .product-info p { margin: 0; color: var(--muted); font-size: .77rem; }
+    .price { white-space: nowrap; font-size: .92rem; font-weight: 900; }
+    .add-button { width: 100%; margin-top: 14px; padding: 11px; border: 1px solid var(--line); border-radius: 12px; background: transparent; font-size: .78rem; font-weight: 800; cursor: pointer; transition: background .2s, color .2s; }
+    .add-button:hover { border-color: var(--purple); background: var(--purple); color: white; }
+    .product-card[hidden] { display: none; }
+
+    .club { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 25px; margin: 0 max(8vw, 24px) 85px; padding: clamp(28px, 5vw, 54px); border-radius: 30px; background: var(--lime); }
+    .club .eyebrow { margin-bottom: 11px; color: #52640e; }
+    .club h2 { max-width: 560px; margin: 0; font-size: clamp(1.9rem, 4vw, 3.5rem); line-height: 1; letter-spacing: -.07em; }
+    .club p { max-width: 510px; margin: 15px 0 0; color: #505842; font-size: .9rem; line-height: 1.6; }
+    .club .button-primary { background: var(--ink); white-space: nowrap; }
+    footer { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 25px max(8vw, 24px); border-top: 1px solid var(--line); color: var(--muted); font-size: .76rem; }
+    .footer-links { display: flex; gap: 20px; }
+    .toast { position: fixed; z-index: 10; right: 20px; bottom: 20px; max-width: calc(100vw - 40px); padding: 14px 18px; border-radius: 14px; background: var(--ink); color: white; font-size: .85rem; box-shadow: 0 12px 35px rgb(0 0 0 / 18%); opacity: 0; transform: translateY(12px); transition: opacity .2s, transform .2s; pointer-events: none; }
+    .toast.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 760px) {
+      .site-header { padding-inline: 20px; }
+      .nav-links { gap: 15px; font-size: .78rem; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 38px; padding-top: 58px; }
+      .hero-art { min-height: 330px; }
+      .benefit { flex-direction: column; gap: 5px; text-align: center; font-size: .7rem; }
+      .section { padding-block: 65px; }
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px 14px; }
+      .product-image .emoji { font-size: clamp(5.5rem, 20vw, 9rem); }
+      .club { grid-template-columns: 1fr; margin-bottom: 60px; }
+      .club .button-primary { justify-self: start; }
+    }
+    @media (max-width: 480px) {
+      .announcement { font-size: .68rem; }
+      .site-header { gap: 8px; }
+      .brand { font-size: 1.05rem; }
+      .brand-mark { width: 31px; height: 31px; }
+      .nav-links { gap: 12px; }
+      .nav-links a:first-child { display: none; }
+      .cart-button { gap: 6px; padding: 8px 10px; font-size: .75rem; }
+      .hero { padding-inline: 22px; }
+      .hero-art { min-height: 290px; }
+      .floating-tag { width: 77px; height: 77px; font-size: .65rem; }
+      .benefit { padding-inline: 4px; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .products { gap: 22px 10px; }
+      .product-info { gap: 5px; }
+      .product-info h3 { font-size: .85rem; }
+      .product-info p { font-size: .69rem; }
+      .price { font-size: .82rem; }
+      footer { align-items: start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">LIVRAISON OFFERTE DÈS 50 € <strong>— miaou, c’est cadeau !</strong></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Chat Alors, accueil"><span class="brand-mark" aria-hidden="true">🐾</span> chat alors !</a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#collection">La collection</a>
+      <a href="#club">Notre univers</a>
+    </nav>
+    <button class="cart-button" type="button" aria-label="Panier, 0 article">
+      <span aria-hidden="true">🛍️</span> Mon panier <span class="cart-count" aria-live="polite">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">La bande des chats cool</p>
+        <h1 id="hero-title">Un peu chat.<br><span>Beaucoup toi.</span></h1>
+        <p class="hero-copy">Des costumes tout doux pour jouer, rigoler et sortir les griffes… de style. Trouve ton prochain look préféré !</p>
+        <a class="button-primary" href="#collection">Trouver mon costume <span aria-hidden="true">↗</span></a>
+        <p class="hero-note"><span aria-label="5 étoiles">★★★★★</span> Validé par les petits félins (et leurs parents)</p>
+      </div>
+      <div class="hero-art" aria-label="Illustration d'un chat avec un costume amusant" role="img">
+        <span class="sparkle one" aria-hidden="true">✦</span>
+        <span class="sparkle two" aria-hidden="true">✧</span>
+        <span class="cat-illustration" aria-hidden="true">😺</span>
+        <span class="floating-tag top">100 %<br>miaou</span>
+        <span class="floating-tag bottom">DOUX<br>ET FUN</span>
+      </div>
+    </section>
+
+    <div class="benefits" aria-label="Nos engagements">
+      <div class="benefit"><span aria-hidden="true">☁️</span><span>Tout doux, toute la journée</span></div>
+      <div class="benefit"><span aria-hidden="true">♻️</span><span>Confort pensé pour bouger</span></div>
+      <div class="benefit"><span aria-hidden="true">📦</span><span>Livraison offerte dès 50 €</span></div>
+    </div>
+
+    <section class="section" id="collection" aria-labelledby="collection-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">La collection</p>
+          <h2 id="collection-title">Quel chat es-tu ?</h2>
+        </div>
+        <p>Pour les soirées déguisées, les fêtes ou juste parce que miaou. À toi de choisir !</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrer les costumes">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">Tout voir</button>
+        <button class="filter" type="button" data-filter="doux" aria-pressed="false">Tout doux</button>
+        <button class="filter" type="button" data-filter="fun" aria-pressed="false">Super fun</button>
+        <button class="filter" type="button" data-filter="accessoire" aria-pressed="false">Accessoires</button>
+      </div>
+      <div class="products">
+        <article class="product-card" data-category="doux">
+          <div class="product-image"><span class="badge">BEST-SELLER</span><span class="emoji" aria-hidden="true">🐈</span></div>
+          <div class="product-info"><div><h3>Le chat tout doux</h3><p>Combinaison moelleuse</p></div><span class="price">39,90 €</span></div>
+          <button class="add-button" type="button" data-product="Le chat tout doux">Ajouter au panier</button>
+        </article>
+        <article class="product-card" data-category="fun">
+          <div class="product-image"><span class="badge">NOUVEAU</span><span class="emoji" aria-hidden="true">🐱</span></div>
+          <div class="product-info"><div><h3>Le chat astronaute</h3><p>Prêt·e pour la lune</p></div><span class="price">44,90 €</span></div>
+          <button class="add-button" type="button" data-product="Le chat astronaute">Ajouter au panier</button>
+        </article>
+        <article class="product-card" data-category="accessoire">
+          <div class="product-image"><span class="badge">PETIT PRIX</span><span class="emoji" aria-hidden="true">😻</span></div>
+          <div class="product-info"><div><h3>Les oreilles de chat</h3><p>Serre-tête tout mimi</p></div><span class="price">12,90 €</span></div>
+          <button class="add-button" type="button" data-product="Les oreilles de chat">Ajouter au panier</button>
+        </article>
+        <article class="product-card" data-category="fun">
+          <div class="product-image"><span class="emoji" aria-hidden="true">🐈‍⬛</span></div>
+          <div class="product-info"><div><h3>Le chat de la nuit</h3><p>Le roi de la fête</p></div><span class="price">36,90 €</span></div>
+          <button class="add-button" type="button" data-product="Le chat de la nuit">Ajouter au panier</button>
+        </article>
+        <article class="product-card" data-category="doux">
+          <div class="product-image"><span class="emoji" aria-hidden="true">😽</span></div>
+          <div class="product-info"><div><h3>Le chaton câlin</h3><p>Un nuage à enfiler</p></div><span class="price">34,90 €</span></div>
+          <button class="add-button" type="button" data-product="Le chaton câlin">Ajouter au panier</button>
+        </article>
+        <article class="product-card" data-category="accessoire">
+          <div class="product-image"><span class="badge">DUO PARFAIT</span><span class="emoji" aria-hidden="true">🐾</span></div>
+          <div class="product-info"><div><h3>La panoplie miaou</h3><p>Queue et nœud papillon</p></div><span class="price">18,90 €</span></div>
+          <button class="add-button" type="button" data-product="La panoplie miaou">Ajouter au panier</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="club" id="club" aria-labelledby="club-title">
+      <div>
+        <p class="eyebrow">Bienvenue dans la bande</p>
+        <h2 id="club-title">Les chats cool, c’est toi.</h2>
+        <p>Des idées de looks, des nouveautés et des surprises pour les amoureux des chats. Miaou-nous quand tu veux !</p>
+      </div>
+      <a class="button-primary" href="#collection">Découvrir la collection <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">🐾</span> chat alors !</a>
+    <span>© 2026 Chat Alors ! Fait avec beaucoup de ronrons.</span>
+    <div class="footer-links"><a href="#club">À propos</a><a href="#collection">La boutique</a></div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter");
+    const products = document.querySelectorAll(".product-card");
+    const cartCount = document.querySelector(".cart-count");
+    const cartButton = document.querySelector(".cart-button");
+    const toast = document.querySelector(".toast");
+    let itemCount = 0;
+    let toastTimer;
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const category = button.dataset.filter;
+        filterButtons.forEach((filter) => filter.setAttribute("aria-pressed", String(filter === button)));
+        products.forEach((product) => {
+          product.hidden = category !== "all" && product.dataset.category !== category;
+        });
+      });
+    });
+
+    document.querySelectorAll(".add-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        itemCount += 1;
+        cartCount.textContent = itemCount;
+        cartButton.setAttribute("aria-label", `Panier, ${itemCount} article${itemCount > 1 ? "s" : ""}`);
+        toast.textContent = `${button.dataset.product} ajouté au panier !`;
+        toast.classList.add("visible");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2600);
+      });
+    });
+  </script>
+</body>
+</html>
